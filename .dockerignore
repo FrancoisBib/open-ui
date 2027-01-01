@@ -2,5 +2,8 @@
 !index.html
 !nginx.conf
 !design
+!guides
+!integration
+!AI.md
 !library
 library/index

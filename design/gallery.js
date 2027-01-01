@@ -118,9 +118,32 @@ grid.onclick=e=>{
   catch {const box=document.createElement('textarea');box.value=message;aside.append(box);box.select()}
  }
  aside.append(copy)
+ const claude=document.createElement('button')
+ claude.textContent='Copy for Claude Code'
+ claude.onclick=()=>copyText(claude,'/open-ui '+r.reference_code+' Adapt this interaction to my project: '+r.t,aside)
+ aside.append(claude)
  $('#related').onclick=()=>{modal.close();browse('app',r.n);window.scrollTo(0,0)}
  modal.showModal();modal.scrollTop=0
 }
+async function copyText(button,text,parent){
+ const label=button.textContent
+ try{await navigator.clipboard.writeText(text);button.textContent='Copied ✓';setTimeout(()=>button.textContent=label,1500)}
+ catch{const box=document.createElement('textarea');box.value=text;parent.append(box);box.select()}
+}
+const claudeModal=$('#claude')
+const site=new URL('.',location.href).href.replace(/\/$/,'')
+$('#claude-netrc').textContent='machine '+location.hostname+' login YOUR_LOGIN password YOUR_PASSWORD'
+$('#claude-install').textContent=`SITE='${site}'
+DIR="$HOME/.claude/skills/open-ui"
+mkdir -p "$DIR" &&
+curl -fsS --netrc-optional "$SITE/integration/SKILL.md" -o "$DIR/SKILL.md" &&
+curl -fsS --netrc-optional "$SITE/integration/openui.py" -o "$DIR/openui.py" &&
+echo "$SITE" > "$DIR/site.txt" &&
+rm -f "$DIR/catalog.json" &&
+python3 "$DIR/openui.py" search carousel --limit 1`
+$('#claude-open').onclick=()=>{claudeModal.showModal();claudeModal.scrollTop=0}
+$('#claude-close').onclick=()=>claudeModal.close()
+claudeModal.onclick=e=>{const id=e.target.dataset.copy;if(id)copyText(e.target,$('#'+id).textContent,claudeModal)}
 modal.onclose=()=>$('#detail').replaceChildren()
 $('#close').onclick=()=>modal.close()
 $('nav').onclick=e=>{if(e.target.dataset.section)browse(e.target.dataset.section)}

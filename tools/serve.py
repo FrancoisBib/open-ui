@@ -6,7 +6,7 @@ class Gallery(SimpleHTTPRequestHandler):
     def send_head(self):
         p=Path(self.translate_path(self.path)).resolve()
         if p==Path.cwd():p=p/'index.html'
-        if not p.is_file() or not (p==Path.cwd()/'index.html' or p.is_relative_to(Path.cwd()/'design') or p.is_relative_to(Path.cwd()/'library/by-app')):
+        if not p.is_file() or not (p==Path.cwd()/'index.html' or p==Path.cwd()/'AI.md' or any(p.is_relative_to(Path.cwd()/d) for d in ('design','guides','integration')) or p.is_relative_to(Path.cwd()/'library/by-app')):
             return self.send_error(404)
         size=p.stat().st_size
         start,end=0,size-1
