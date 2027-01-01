@@ -132,6 +132,7 @@ async function copyText(button,text,parent){
 }
 const claudeModal=$('#claude')
 const site=new URL('.',location.href).href.replace(/\/$/,'')
+$('#claude-mcp').textContent=site+'/mcp'
 $('#claude-netrc').textContent='machine '+location.hostname+' login YOUR_LOGIN password YOUR_PASSWORD'
 $('#claude-install').textContent=`SITE='${site}'
 DIR="$HOME/.claude/skills/open-ui"
